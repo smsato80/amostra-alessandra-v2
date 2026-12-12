@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alessandra Oliveira | Terapeuta Clínica</title>
+<meta name="description" content="Alessandra Oliveira, terapeuta clínica. Um espaço de escuta e autoconhecimento para brasileiros no Japão.">
+<meta name="robots" content="noindex, nofollow">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,640;1,9..144,480&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#121B15;
+    --deep2:#182420;
+    --paper:#F6F1E7;
+    --cream:#FCF9F2;
+    --ink:#22302A;
+    --ink-soft:#5C6B62;
+    --cream-soft:#C9CFC2;
+    --accent:#C08A4E;
+    --accent-bright:#D9A868;
+    --line-dark:rgba(246,241,231,.14);
+    --line-light:#E3DAC6;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    font-family:"Inter", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    font-size:17px;
+    overflow-x:hidden;
+  }
+  .serif{font-family:"Fraunces", Georgia, "Times New Roman", serif}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  ::selection{background:var(--accent);color:#fff}
+  body::after{
+    content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.026;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    background-size:160px 160px;
+  }
+  a:focus-visible{outline:2px solid var(--accent-bright);outline-offset:4px;border-radius:6px}
+
+  /* Régua de leitura */
+  .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:transparent}
+  .progress i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--deep);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .header-in{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:12px;transition:padding .35s cubic-bezier(.2,.7,.2,1)}
+  header.scrolled{box-shadow:0 14px 34px rgba(0,0,0,.22)}
+  header.scrolled .header-in{padding-top:10px;padding-bottom:10px}
+  .brand{font-family:"Fraunces",Georgia,serif;font-size:1.18rem;font-weight:640;text-decoration:none;color:var(--paper);line-height:1.15}
+  .brand small{display:block;font-family:"Inter",sans-serif;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-bright);font-weight:600;margin-top:2px}
+  nav{display:flex;gap:20px;font-size:.93rem}
+  nav a{text-decoration:none;color:var(--cream-soft);transition:color .25s ease;position:relative;padding-bottom:3px}
+  nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--accent-bright);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  nav a:hover{color:var(--paper)}
+  nav a:hover::after{transform:scaleX(1);transform-origin:left}
+  @media (max-width:600px){ nav a:not(:last-child){display:none} }
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;position:relative;overflow:hidden;
+    background:#3E7C4F;color:#fff;text-decoration:none;
+    padding:15px 28px;border-radius:999px;font-weight:600;font-size:1rem;
+    box-shadow:0 10px 26px rgba(0,0,0,.28);
+    transition:box-shadow .3s ease, background .3s ease, filter .18s ease;
+    will-change:transform;
+  }
+  .btn:hover{box-shadow:0 16px 32px rgba(0,0,0,.34);background:#357046}
+  .btn:active{filter:brightness(.92)}
+  .btn.primary::after{
+    content:"";position:absolute;top:-25%;bottom:-25%;left:0;width:42%;pointer-events:none;
+    background:linear-gradient(105deg, transparent, rgba(255,255,255,.42), transparent);
+    transform:translateX(-190%) skewX(-18deg);transition:transform .85s cubic-bezier(.2,.7,.2,1);
+  }
+  .btn.primary:hover::after{transform:translateX(390%) skewX(-18deg)}
+  .hero.in .hero-actions .btn.primary::after{transform:translateX(390%) skewX(-18deg);transition-delay:1.55s}
+  .cta-final .reveal.vis .btn.primary::after{transform:translateX(390%) skewX(-18deg);transition-delay:.35s}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn.ghost{background:transparent;color:var(--paper);border:1.5px solid rgba(246,241,231,.4);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--paper);background:rgba(246,241,231,.07)}
+  .btn.ghost.on-light{color:var(--ink);border-color:#B9AE97}
+  .btn.ghost.on-light:hover{background:#EFE7D6;border-color:var(--ink)}
+  .magnet{display:inline-block}
+
+  /* HERO */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1100px 620px at 85% -10%, #2A3B2E 0%, rgba(42,59,46,0) 60%),
+      radial-gradient(900px 700px at -10% 110%, #223528 0%, rgba(34,53,40,0) 55%),
+      var(--deep);
+    color:var(--paper);
+    min-height:calc(100svh - 64px);
+    display:flex;align-items:center;
+    padding:72px 0 96px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:-18%;z-index:0;pointer-events:none;opacity:.72;
+    background:
+      radial-gradient(560px 360px at 22% 28%, rgba(217,168,104,.13), transparent 66%),
+      radial-gradient(720px 520px at 78% 22%, rgba(111,151,116,.16), transparent 68%),
+      linear-gradient(115deg, transparent 30%, rgba(246,241,231,.035) 48%, transparent 64%);
+    background-size:120% 120%, 130% 130%, 240% 240%;
+  }
+  .js .hero::before{animation:heroGlow 18s ease-in-out infinite alternate}
+  @keyframes heroGlow{
+    from{background-position:0% 0%, 100% 0%, 0% 50%;transform:translate3d(-1.5%, -1%, 0) scale(1)}
+    to{background-position:8% 10%, 88% 8%, 100% 50%;transform:translate3d(1.5%, 1.2%, 0) scale(1.04)}
+  }
+  .hero-depth{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .halo{position:absolute;border-radius:50%;filter:blur(54px);will-change:transform;pointer-events:none}
+  .halo-a{width:420px;height:420px;right:8%;top:6%;background:radial-gradient(circle, rgba(217,168,104,.22), rgba(217,168,104,0) 66%);opacity:.8}
+  .halo-b{width:520px;height:520px;left:-8%;bottom:-22%;background:radial-gradient(circle, rgba(101,139,105,.24), rgba(101,139,105,0) 68%);opacity:.75}
+  .halo-c{width:260px;height:260px;left:42%;top:54%;background:radial-gradient(circle, rgba(246,241,231,.09), rgba(246,241,231,0) 68%);opacity:.7}
+  .hero-line{position:absolute;right:12%;top:0;width:1px;height:100%;background:linear-gradient(180deg, transparent, rgba(217,168,104,.22), transparent);opacity:.55}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+  .blob.b1{width:480px;height:480px;background:#33503A;top:-140px;right:-120px}
+  .blob.b2{width:380px;height:380px;background:#4A3A22;bottom:-160px;left:-110px;opacity:.38}
+  .js .blob{animation:drift 26s ease-in-out infinite alternate}
+  .js .blob.b2{animation-duration:32s;animation-delay:-8s}
+  @keyframes drift{
+    from{transform:translate(0,0) scale(1)}
+    to{transform:translate(-46px,34px) scale(1.08)}
+  }
+  /* Círculo de respiração: assinatura da página */
+  .breath{
+    position:absolute;right:6%;top:50%;width:min(430px,72vw);aspect-ratio:1;z-index:1;
+    transform:translateY(-50%);pointer-events:none;
+  }
+  .breath .ring{
+    position:absolute;inset:0;border-radius:50%;
+    border:1.5px solid rgba(217,168,104,.5);
+  }
+  .breath .ring.r2{inset:13%;border-color:rgba(217,168,104,.32)}
+  .breath .core{
+    position:absolute;inset:27%;border-radius:50%;
+    background:radial-gradient(circle at 42% 38%, rgba(217,168,104,.5), rgba(217,168,104,.12) 62%, rgba(217,168,104,.04));
+  }
+  .js .breath .ring,.js .breath .core{animation:breathe 8s ease-in-out infinite}
+  .js .breath .r2{animation-delay:-2.6s}
+  .js .breath .core{animation-delay:-5.2s}
+  @keyframes breathe{
+    0%,100%{transform:scale(1);opacity:.85}
+    50%{transform:scale(1.07);opacity:1}
+  }
+  @media (max-width:760px){
+    .breath{right:-18%;top:auto;bottom:-9%;transform:none;width:330px;opacity:.75}
+  }
+  .hero-in{position:relative;z-index:2;width:100%}
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent-bright);font-weight:700;margin-bottom:26px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .eyebrow::before{content:"";width:44px;height:1.5px;background:var(--accent);flex:none}
+  .hero h1{
+    font-family:"Fraunces",Georgia,serif;font-weight:560;
+    font-size:clamp(2.85rem,9.2vw,6.9rem);
+    line-height:1.02;letter-spacing:-.015em;
+    max-width:11em;margin-bottom:28px;
+  }
+  .hero h1 em{font-style:italic;font-weight:480;color:var(--accent-bright)}
+  .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+  .line-in{display:block}
+  .js .line-in{transform:translateY(112%);transition:transform 1.05s cubic-bezier(.19,.8,.22,1)}
+  .js .hero.in .line-in{transform:translateY(0)}
+  .js .hero.in .d1 .line-in{transition-delay:.42s}
+  .js .hero.in .d2 .line-in{transition-delay:.60s}
+  .js .hero.in .d3{transition-delay:.22s}
+  .js .hero.in .d4{transition-delay:.96s}
+  .js .hero.in .d5{transition-delay:1.16s}
+  .js .hero.in .d6{transition-delay:1.38s}
+  .js .eyebrow::before{width:0;transition:width .85s cubic-bezier(.19,.8,.22,1) .18s}
+  .js .hero.in .eyebrow::before{width:44px}
+  .fade-item{opacity:1}
+  .js .fade-item{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.19,.8,.22,1)}
+  .js .hero.in .fade-item{opacity:1;transform:none}
+  .hero p.lead{font-size:clamp(1.05rem,2.4vw,1.22rem);color:var(--cream-soft);max-width:35em;margin-bottom:36px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .scroll-hint{
+    margin-top:58px;display:flex;align-items:center;gap:12px;
+    color:var(--cream-soft);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+  }
+  .scroll-hint .track{width:1.5px;height:44px;background:rgba(246,241,231,.22);position:relative;overflow:hidden}
+  .scroll-hint .track::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--accent-bright)}
+  .js .scroll-hint .track::after{animation:drip 2.4s ease-in-out infinite}
+  @keyframes drip{0%{top:-40%}60%,100%{top:110%}}
+
+  /* Faixa de prova textual */
+  .faixa{background:var(--paper);border-bottom:1px solid var(--line-light)}
+  .faixa-in{display:grid;grid-template-columns:repeat(3,1fr);}
+  .faixa-item{padding:30px 26px;text-align:center}
+  .faixa-item + .faixa-item{border-left:1px solid var(--line-light)}
+  .faixa-item .big{font-family:"Fraunces",Georgia,serif;font-size:1.28rem;font-weight:640;display:block;margin-bottom:4px}
+  .faixa-item .small{color:var(--ink-soft);font-size:.93rem}
+  @media (max-width:700px){
+    .faixa-in{grid-template-columns:1fr}
+    .faixa-item{padding:20px 16px}
+    .faixa-item + .faixa-item{border-left:none;border-top:1px solid var(--line-light)}
+  }
+
+  /* Faixa editorial dos temas */
+  .marquee{
+    overflow:hidden;background:var(--paper);border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light);
+    padding:20px 0;position:relative;
+  }
+  .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:12vw;z-index:2;pointer-events:none}
+  .marquee::before{left:0;background:linear-gradient(90deg, var(--paper), transparent)}
+  .marquee::after{right:0;background:linear-gradient(-90deg, var(--paper), transparent)}
+  .marquee-track{display:flex;width:max-content;will-change:transform}
+  .js .marquee-track{animation:marquee 38s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-group{display:flex;align-items:center;flex:none}
+  .marquee-item{
+    font-family:"Fraunces",Georgia,serif;font-size:clamp(1.25rem,2.6vw,2rem);font-style:italic;font-weight:480;
+    color:var(--ink);white-space:nowrap;padding:0 28px;
+  }
+  .marquee-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;opacity:.75}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  section{padding:88px 0}
+  @media (max-width:820px){ section{padding:60px 0} }
+  .sec-tag{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+  .sec-tag::before{content:"";width:34px;height:1.5px;background:var(--accent);flex:none}
+  .sec-head{max-width:660px;margin-bottom:40px}
+  .sec-head h2{font-family:"Fraunces",Georgia,serif;font-weight:560;font-size:clamp(1.9rem,4.6vw,2.7rem);line-height:1.12;margin-bottom:12px}
+  .sec-head p{color:var(--ink-soft);font-size:1.05rem}
+  .dark .sec-head p{color:var(--cream-soft)}
+
+  /* Sobre: âncora e rio */
+  .sobre-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:start}
+  @media (max-width:860px){ .sobre-grid{grid-template-columns:1fr;gap:30px} }
+  .anchor{position:sticky;top:96px}
+  @media (max-width:860px){ .anchor{position:static} }
+  .anchor-photo{
+    border-radius:999px 999px 26px 26px;overflow:hidden;
+    box-shadow:0 24px 48px rgba(34,48,42,.18);
+    position:relative;
+  }
+  .anchor-photo::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    border:1.5px solid rgba(192,138,78,.55);transform:translate(12px,12px);pointer-events:none;
+  }
+  .anchor-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/4.6;transform:scale(1.06);will-change:transform}
+  @media (max-width:860px){ .anchor-photo img{aspect-ratio:4/3.2} }
+  .anchor-cap{margin-top:22px;text-align:center;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.12rem;color:var(--ink)}
+  .rio p{margin-bottom:18px;color:var(--ink-soft);font-size:1.04rem}
+  .rio p strong{color:var(--ink)}
+  .rio .frase{
+    font-family:"Fraunces",Georgia,serif;font-size:clamp(1.5rem,3.4vw,2rem);
+    line-height:1.25;color:var(--ink);margin:30px 0 14px;font-weight:560;
+  }
+  .rio .frase em{color:var(--accent);font-style:italic}
+
+  /* Temas: linhas editoriais em seção escura */
+  .dark{background:var(--deep);color:var(--paper)}
+  .dark .sec-tag{color:var(--accent-bright)}
+  .tema{
+    display:grid;grid-template-columns:110px 1fr;gap:8px 26px;
+    padding:30px 10px;border-top:1px solid var(--line-dark);
+    transition:background .35s ease,padding-left .35s ease;
+  }
+  .tema:last-of-type{border-bottom:1px solid var(--line-dark)}
+  .tema:hover{background:rgba(246,241,231,.035);padding-left:20px}
+  .tema .num{
+    font-family:"Fraunces",Georgia,serif;font-size:clamp(2.2rem,5vw,3.2rem);
+    font-weight:560;color:var(--accent);line-height:1;grid-row:span 2;
+  }
+  .js .tema .num{opacity:.25;transform:translateY(16px) scale(.92);transition:opacity .7s ease,transform .7s cubic-bezier(.19,.8,.22,1);transition-delay:var(--rd,0s)}
+  .js .tema.vis .num{opacity:1;transform:none}
+  .tema h3{font-family:"Fraunces",Georgia,serif;font-size:1.35rem;font-weight:560;align-self:end}
+  .tema p{color:var(--cream-soft);max-width:44em;font-size:.99rem}
+  @media (max-width:600px){
+    .tema{grid-template-columns:64px 1fr;padding:24px 4px}
+    .tema:hover{padding-left:10px}
+  }
+  .nota{
+    margin-top:34px;border:1px solid rgba(217,168,104,.4);border-radius:var(--radius);
+    padding:22px 26px;color:var(--cream-soft);font-size:.99rem;
+    background:rgba(217,168,104,.06);
+  }
+  .nota strong{color:var(--accent-bright)}
+
+  /* Frase sobre foto: vidro */
+  .foto-frase{position:relative;padding:0;overflow:hidden}
+  .foto-frase .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);will-change:transform}
+  .foto-frase .veil{position:absolute;inset:0;background:linear-gradient(90deg, rgba(18,27,21,.58), rgba(18,27,21,.22) 60%, rgba(18,27,21,.1))}
+  .foto-frase .inner{position:relative;z-index:2;padding:110px 0}
+  .glass{
+    max-width:620px;color:var(--paper);
+    background:rgba(18,27,21,.48);
+    backdrop-filter:blur(12px) saturate(1.25);
+    -webkit-backdrop-filter:blur(12px) saturate(1.25);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:26px;padding:44px 42px;
+    box-shadow:0 30px 60px rgba(0,0,0,.3);
+  }
+  .glass .aspas{font-family:"Fraunces",Georgia,serif;font-size:3rem;line-height:.6;color:var(--accent-bright);display:block;margin-bottom:18px}
+  .glass blockquote{font-family:"Fraunces",Georgia,serif;font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.22;font-weight:560;margin-bottom:16px}
+  .glass p{color:var(--cream-soft)}
+  @media (max-width:600px){ .glass{padding:32px 26px} .foto-frase .inner{padding:70px 0} }
+
+  /* Como funciona */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:860px){ .steps{grid-template-columns:1fr} }
+  .step{
+    background:var(--cream);border:1px solid var(--line-light);border-radius:var(--radius);
+    padding:32px 28px;position:relative;overflow:hidden;
+    transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s cubic-bezier(.2,.7,.2,1), border-color .45s ease;
+  }
+  .step::before{content:"";position:absolute;left:28px;right:28px;top:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .step:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 22px 40px rgba(34,48,42,.13);border-color:rgba(192,138,78,.55)}
+  .step:hover::before{transform:scaleX(1)}
+  .step .n{
+    font-family:"Fraunces",Georgia,serif;font-size:2.6rem;font-weight:560;
+    color:var(--accent);line-height:1;display:block;margin-bottom:16px;
+  }
+  .step h3{font-family:"Fraunces",Georgia,serif;font-size:1.22rem;font-weight:560;margin-bottom:8px}
+  .step p{font-size:.98rem;color:var(--ink-soft)}
+
+  /* Instagram */
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
+  .chip{
+    background:var(--cream);border:1px solid var(--line-light);border-radius:999px;
+    padding:9px 18px;font-size:.93rem;color:var(--ink-soft);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s ease, color .35s ease;
+  }
+  .chip:hover{transform:translateY(-3px);border-color:var(--accent);color:var(--ink)}
+
+  /* CTA final */
+  .cta-final{position:relative;overflow:hidden;text-align:center;background:var(--deep);color:var(--paper)}
+  .cta-final .breath{right:auto;left:50%;top:-190px;transform:translateX(-50%);width:380px;opacity:.6}
+  .cta-final h2{font-family:"Fraunces",Georgia,serif;font-weight:560;font-size:clamp(2rem,5.4vw,3.2rem);line-height:1.1;margin-bottom:14px;position:relative;z-index:2}
+  .cta-final p{color:var(--cream-soft);max-width:36em;margin:0 auto 32px;position:relative;z-index:2}
+  .cta-final .hero-actions{justify-content:center;position:relative;z-index:2}
+
+  footer{background:var(--deep);border-top:1px solid var(--line-dark);padding:34px 0 44px;text-align:center}
+  footer .selo{font-size:.94rem;color:var(--cream-soft);max-width:42em;margin:0 auto 8px}
+  footer .creditos{font-size:.8rem;color:#7E8B80}
+
+  /* Reveal no caminho: nada nasce escondido sem JS */
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .85s ease,transform .85s cubic-bezier(.19,.8,.22,1);transition-delay:var(--rd,0s)}
+  .js .reveal[data-reveal="left"]{transform:translateX(-38px)}
+  .js .reveal[data-reveal="right"]{transform:translateX(38px)}
+  .js .reveal[data-reveal="zoom"]{transform:translateY(18px) scale(.965)}
+  .js .reveal[data-reveal="rise-soft"]{transform:translateY(14px)}
+  .js .reveal.vis{opacity:1;transform:none}
+  .js .reveal[data-plx]{transition:opacity .8s ease}
+  @media (max-width:700px){
+    .js .reveal[data-reveal="left"]{transform:translateX(-16px)}
+    .js .reveal[data-reveal="right"]{transform:translateX(16px)}
+  }
+  .js .word-reveal .w{display:inline-block;opacity:0;transform:translateY(.38em) rotate(1.2deg);transition:opacity .65s ease,transform .65s cubic-bezier(.19,.8,.22,1);transition-delay:var(--wd,0s)}
+  .js .word-reveal.vis .w{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .js .reveal,.js .line-in,.js .fade-item,.js .word-reveal .w,.js .tema .num{opacity:1 !important;transform:none !important;transition:none !important}
+    .js .blob,.js .breath .ring,.js .breath .core,.js .scroll-hint .track::after,.js .hero::before,.js .marquee-track{animation:none !important}
+    .btn,.step,.chip,.tema,.btn.primary::after{transition:none !important}
+    .marquee{overflow-x:auto}
+    .marquee-track{transform:none !important}
+    .progress{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#inicio">Alessandra Oliveira<small>Terapeuta clínica</small></a>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#temas">Temas</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <div class="hero" id="hero">
+    <div class="hero-depth" aria-hidden="true">
+      <span class="halo halo-a" data-depth="18"></span>
+      <span class="halo halo-b" data-depth="-12"></span>
+      <span class="halo halo-c" data-depth="9"></span>
+      <span class="hero-line"></span>
+    </div>
+    <div class="blob b1" aria-hidden="true"></div>
+    <div class="blob b2" aria-hidden="true"></div>
+    <div class="breath" aria-hidden="true">
+      <span class="ring"></span><span class="ring r2"></span><span class="core"></span>
+    </div>
+    <div class="wrap hero-in">
+      <p class="eyebrow fade-item d3">Alessandra Oliveira · Terapeuta clínica</p>
+      <h1>
+        <span class="line d1"><span class="line-in">Conhecer a si mesmo</span></span>
+        <span class="line d2"><span class="line-in">é <em>transformar-se</em>.</span></span>
+      </h1>
+      <p class="lead fade-item d4">Sou Alessandra Oliveira, terapeuta clínica. Aqui, você encontra um tempo só seu para olhar para dentro, falar do que sente e entender o que está por trás do que você vive. Com calma, no seu ritmo e sem julgamentos.</p>
+      <div class="hero-actions fade-item d5">
+        <span class="magnet">
+          <a class="btn primary magnet-btn" href="https://wa.me/819066421271?text=Ol%C3%A1%2C%20Alessandra.%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20saber%20mais%20sobre%20a%20terapia." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+            Conversar no WhatsApp
+          </a>
+        </span>
+        <a class="btn ghost" href="https://www.instagram.com/alessandra__terapeuta_clinica" target="_blank" rel="noopener">Ver o Instagram</a>
+      </div>
+      <div class="scroll-hint fade-item d6" aria-hidden="true">
+        <span class="track"></span><span>Respire e desça</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="faixa">
+    <div class="wrap faixa-in">
+      <div class="faixa-item reveal" data-reveal="rise-soft">
+        <span class="big">Escuta de verdade</span>
+        <span class="small">Um espaço seguro para falar de si, sem julgamentos</span>
+      </div>
+      <div class="faixa-item reveal" data-reveal="rise-soft" style="--rd:.1s">
+        <span class="big">No seu ritmo</span>
+        <span class="small">A terapia acontece no seu tempo, sem pressa</span>
+      </div>
+      <div class="faixa-item reveal" data-reveal="rise-soft" style="--rd:.2s">
+        <span class="big">Na sua língua</span>
+        <span class="small">Para brasileiros que vivem longe do Brasil</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="sobre">
+    <div class="wrap sobre-grid">
+      <div class="anchor reveal" data-reveal="left">
+        <div class="anchor-photo">
+          <img src="img/cadeira-luz.jpg" alt="Cantinho claro com plantas e uma poltrona perto da janela, foto ilustrativa" data-plx="14">
+        </div>
+        <p class="anchor-cap">"Entre teorias, escutas e reflexões."</p>
+      </div>
+      <div class="rio">
+        <div class="reveal" data-reveal="right">
+          <p class="sec-tag">Sobre</p>
+          <h2 class="serif" style="font-weight:560;font-size:clamp(1.9rem,4.6vw,2.7rem);line-height:1.12;margin-bottom:20px">Quem escuta você</h2>
+        </div>
+        <p class="reveal">Alessandra Oliveira é terapeuta clínica e dedica seu trabalho à <strong>escuta de quem busca se entender melhor</strong>. No consultório e nas redes sociais, ela fala dos caminhos do inconsciente de um jeito próximo, que convida à reflexão.</p>
+        <p class="reveal">No Instagram, ela publica conteúdos sobre a vida emocional, as crenças que a gente carrega e o processo de olhar para dentro. É um convite para quem sente que precisa de um espaço seguro para falar de si.</p>
+        <p class="frase reveal" data-reveal="zoom">Teoria com <em>escuta de verdade</em>.</p>
+        <p class="reveal">É assim que ela resume o próprio trabalho: entre teorias, escutas e reflexões, cada pessoa encontra um tempo só seu para se conhecer melhor.</p>
+        <p class="reveal">Se você mora longe do Brasil e sente falta de falar de si na sua língua, esse espaço também é para você.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Temas trabalhados na terapia">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="marquee-item">Crenças limitantes</span><span class="marquee-dot"></span>
+        <span class="marquee-item">Ansiedade</span><span class="marquee-dot"></span>
+        <span class="marquee-item">Autoconhecimento</span><span class="marquee-dot"></span>
+        <span class="marquee-item">Relacionamentos</span><span class="marquee-dot"></span>
+        <span class="marquee-item">Vida longe do Brasil</span><span class="marquee-dot"></span>
+        <span class="marquee-item">O inconsciente</span><span class="marquee-dot"></span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span class="marquee-item">Crenças limitantes</span><span class="marquee-dot"></span>
+        <span class="marquee-item">Ansiedade</span><span class="marquee-dot"></span>
+        <span class="marquee-item">Autoconhecimento</span><span class="marquee-dot"></span>
+        <span class="marquee-item">Relacionamentos</span><span class="marquee-dot"></span>
+        <span class="marquee-item">Vida longe do Brasil</span><span class="marquee-dot"></span>
+        <span class="marquee-item">O inconsciente</span><span class="marquee-dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <section id="temas" class="dark">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-tag">Temas</p>
+        <h2>Como a terapia pode ajudar</h2>
+        <p>A terapia é um espaço para falar do que pesa, entender padrões que se repetem e cuidar da vida emocional. Alguns temas que aparecem com frequência nesse processo:</p>
+      </div>
+      <div class="tema reveal" style="--rd:0s">
+        <span class="num">01</span>
+        <h3>Crenças limitantes</h3>
+        <p>Aquelas ideias que a gente repete para si mesmo, como "eu não sou capaz", e que acabam travando escolhas e sonhos. Na terapia, dá para olhar para elas com calma e questionar de onde vieram.</p>
+      </div>
+      <div class="tema reveal" style="--rd:.07s">
+        <span class="num">02</span>
+        <h3>Ansiedade</h3>
+        <p>Preocupação constante, cabeça que não desliga, aperto no peito. Falar sobre isso ajuda a entender os gatilhos e a encontrar formas mais leves de lidar com o dia a dia.</p>
+      </div>
+      <div class="tema reveal" style="--rd:.14s">
+        <span class="num">03</span>
+        <h3>Autoconhecimento</h3>
+        <p>Entender o que você sente, por que reage de certo jeito e o que você realmente quer. Quanto mais a gente se conhece, mais claras ficam as próprias escolhas.</p>
+      </div>
+      <div class="tema reveal" style="--rd:.21s">
+        <span class="num">04</span>
+        <h3>Relacionamentos</h3>
+        <p>Conflitos que se repetem, dificuldade de se posicionar, medo de decepcionar. A terapia ajuda a enxergar o seu papel nas relações e a construir vínculos mais saudáveis.</p>
+      </div>
+      <div class="tema reveal" style="--rd:.28s">
+        <span class="num">05</span>
+        <h3>Vida longe do Brasil</h3>
+        <p>Saudade, solidão, adaptação a outra cultura e a sensação de não pertencer a lugar nenhum. Quem mora fora carrega questões próprias, e ter com quem falar na sua língua faz diferença.</p>
+      </div>
+      <div class="tema reveal" style="--rd:.35s">
+        <span class="num">06</span>
+        <h3>O inconsciente</h3>
+        <p>Muito do que a gente sente e faz tem raízes que não aparecem de imediato. Explorar esses caminhos, com escuta e reflexão, é parte central do trabalho terapêutico.</p>
+      </div>
+      <div class="nota reveal"><strong>Um ponto importante:</strong> a terapia não promete respostas prontas nem cura imediata. Ela abre espaço para você entender o que sente e construir novos caminhos, no seu tempo e com acompanhamento profissional.</div>
+    </div>
+  </section>
+
+  <section class="foto-frase">
+    <img class="bgimg" src="img/sala-clara.jpg" alt="Sala tranquila com plantas e luz natural entrando pela janela, foto ilustrativa" loading="lazy" data-plx="20">
+    <div class="veil" aria-hidden="true"></div>
+    <div class="wrap inner">
+      <div class="glass reveal word-reveal" data-reveal="zoom">
+        <span class="aspas" aria-hidden="true">&ldquo;</span>
+        <blockquote><span class="w" style="--wd:.05s">Conhecer</span> <span class="w" style="--wd:.16s">a</span> <span class="w" style="--wd:.27s">si</span> <span class="w" style="--wd:.38s">mesmo</span> <span class="w" style="--wd:.49s">é</span> <span class="w" style="--wd:.60s">transformar-se.</span></blockquote>
+        <p>É a frase que guia o trabalho da Alessandra e resume o que a terapia propõe: olhar para dentro para viver melhor por fora.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-tag">Primeiro passo</p>
+        <h2 class="serif" style="font-weight:560;font-size:clamp(1.9rem,4.6vw,2.7rem);line-height:1.12;margin-bottom:12px">Como funciona</h2>
+        <p style="color:var(--ink-soft)">Começar é mais simples do que parece. O primeiro passo é uma conversa, sem compromisso.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal" data-reveal="rise-soft">
+          <span class="n">1</span>
+          <h3>Você chama no WhatsApp</h3>
+          <p>É só tocar no botão desta página e mandar uma mensagem. Não precisa saber o que dizer. Um "oi, quero saber mais sobre a terapia" já basta.</p>
+        </div>
+        <div class="step reveal" data-reveal="rise-soft" style="--rd:.12s">
+          <span class="n">2</span>
+          <h3>Você tira suas dúvidas</h3>
+          <p>Na conversa, você conta um pouco do que está buscando e pergunta o que quiser sobre como a terapia funciona. Sem pressa e sem compromisso.</p>
+        </div>
+        <div class="step reveal" data-reveal="rise-soft" style="--rd:.24s">
+          <span class="n">3</span>
+          <h3>Vocês combinam os próximos passos</h3>
+          <p>Se fizer sentido para você, vocês combinam juntos como seguir. A decisão é sua, no seu tempo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:6px">
+        <p class="sec-tag">Conteúdo</p>
+        <h2 class="serif" style="font-weight:560;font-size:clamp(1.9rem,4.6vw,2.7rem);line-height:1.12;margin-bottom:12px">Reflexões no Instagram</h2>
+        <p style="color:var(--ink-soft)">No perfil <strong>@alessandra__terapeuta_clinica</strong>, a Alessandra publica reflexões sobre a vida emocional e os caminhos do inconsciente. É um bom jeito de conhecer o trabalho dela antes da primeira conversa.</p>
+      </div>
+      <div class="chips reveal" data-reveal="zoom">
+        <span class="chip">Crenças limitantes</span>
+        <span class="chip">Inconsciente</span>
+        <span class="chip">Autoconhecimento</span>
+        <span class="chip">Ansiedade</span>
+        <span class="chip">Vida emocional</span>
+        <span class="chip">Reflexões</span>
+      </div>
+      <a class="btn ghost on-light reveal" href="https://www.instagram.com/alessandra__terapeuta_clinica" target="_blank" rel="noopener">Acompanhar no Instagram</a>
+    </div>
+  </section>
+
+  <section id="contato" class="cta-final">
+    <div class="breath" aria-hidden="true">
+      <span class="ring"></span><span class="ring r2"></span><span class="core"></span>
+    </div>
+    <div class="wrap">
+      <h2 class="reveal" data-reveal="zoom">Pronto para dar o primeiro passo?</h2>
+      <p class="reveal" data-reveal="rise-soft" style="--rd:.12s">Se algo nesta página fez sentido para você, chama a Alessandra no WhatsApp. A primeira conversa é só para tirar dúvidas e conhecer o trabalho dela.</p>
+      <div class="hero-actions reveal" data-reveal="rise-soft" style="--rd:.24s">
+        <span class="magnet">
+          <a class="btn primary magnet-btn" href="https://wa.me/819066421271?text=Ol%C3%A1%2C%20Alessandra.%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20saber%20mais%20sobre%20a%20terapia." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+            Chamar no WhatsApp
+          </a>
+        </span>
+        <a class="btn ghost" href="https://www.instagram.com/alessandra__terapeuta_clinica" target="_blank" rel="noopener">@alessandra__terapeuta_clinica</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="selo">Site demonstrativo criado pela SatoTech. Esta não é a página oficial da profissional.</p>
+    <p class="creditos">Fotos ilustrativas de ambientes: Zahraa Hassan e Seongjin Park, via Unsplash.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+  function showAll(){ els.forEach(function(el){ el.classList.add('vis'); }); }
+
+  /* Hero: entrada em cascata */
+  var hero = document.getElementById('hero');
+  function openHero(){ if (hero) hero.classList.add('in'); }
+  if (reduced) { openHero(); showAll(); }
+  else {
+    requestAnimationFrame(function(){ requestAnimationFrame(openHero); });
+    setTimeout(openHero, 350);
+  }
+
+  /* Reveal no caminho, endurecido */
+  if (reduced || !('IntersectionObserver' in window)) {
+    showAll();
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0 });
+    els.forEach(function(el){ io.observe(el); });
+    function sweep(){
+      els.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('vis');
+      });
+    }
+    window.addEventListener('load', sweep);
+    sweep();
+    setTimeout(sweep, 1800);
+    setTimeout(sweep, 4000);
+    setTimeout(showAll, 7000);
+  }
+
+  /* Régua de leitura */
+  var bar = document.getElementById('progressBar');
+  var ticking = false;
+  function paintBar(){
+    ticking = false;
+    if (!bar) return;
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) : 0;
+    bar.style.transform = 'scaleX(' + p + ')';
+  }
+  if (!reduced && bar) {
+    window.addEventListener('scroll', function(){
+      if (!ticking) { ticking = true; requestAnimationFrame(paintBar); }
+    }, { passive: true });
+    paintBar();
+  }
+
+  /* Cabeçalho reage à rolagem */
+  var header = document.querySelector('header');
+  function paintHeader(){ if (header) header.classList.toggle('scrolled', window.scrollY > 12); }
+  window.addEventListener('scroll', paintHeader, { passive: true });
+  paintHeader();
+
+  /* Parallax leve nas fotos: desktop e mobile, dirigido pela rolagem */
+  var plx = Array.prototype.slice.call(document.querySelectorAll('[data-plx]'));
+  if (!reduced && plx.length) {
+    var pTick = false;
+    function paintPlx(){
+      pTick = false;
+      var mid = window.innerHeight / 2;
+      plx.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > window.innerHeight + 80) return;
+        var f = parseFloat(el.getAttribute('data-plx')) || 12;
+        var off = ((r.top + r.height / 2) - mid) / window.innerHeight;
+        el.style.transform = 'translateY(' + (-off * f).toFixed(1) + 'px) scale(1.06)';
+      });
+    }
+    window.addEventListener('scroll', function(){
+      if (!pTick) { pTick = true; requestAnimationFrame(paintPlx); }
+    }, { passive: true });
+    paintPlx();
+  }
+
+  /* Profundidade do hero: mouse no desktop, rolagem no mobile */
+  var depthEls = Array.prototype.slice.call(document.querySelectorAll('[data-depth]'));
+  if (!reduced && hero && depthEls.length) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, dRaf = null;
+    function depthLoop(){
+      cx += (tx - cx) * 0.055;
+      cy += (ty - cy) * 0.055;
+      depthEls.forEach(function(el){
+        var d = parseFloat(el.getAttribute('data-depth')) || 10;
+        el.style.transform = 'translate3d(' + (cx * d * 0.5).toFixed(1) + 'px,' + (cy * d * 0.5).toFixed(1) + 'px,0)';
+      });
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) dRaf = requestAnimationFrame(depthLoop);
+      else dRaf = null;
+    }
+    function depthKick(){ if (!dRaf) dRaf = requestAnimationFrame(depthLoop); }
+    if (window.matchMedia('(pointer: fine)').matches) {
+      hero.addEventListener('pointermove', function(e){
+        var r = hero.getBoundingClientRect();
+        tx = (e.clientX - r.left) / r.width - 0.5;
+        ty = (e.clientY - r.top) / r.height - 0.5;
+        depthKick();
+      });
+      hero.addEventListener('pointerleave', function(){ tx = 0; ty = 0; depthKick(); });
+    } else {
+      window.addEventListener('scroll', function(){
+        var r = hero.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        var p = Math.max(-1, Math.min(1, -r.top / Math.max(1, r.height)));
+        ty = p * 0.7;
+        depthKick();
+      }, { passive: true });
+    }
+  }
+
+  /* Botão ímã: só CTA principal, só mouse */
+  if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.magnet').forEach(function(wrap){
+      var btn = wrap.querySelector('.magnet-btn');
+      if (!btn) return;
+      wrap.addEventListener('mousemove', function(e){
+        var r = btn.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+        var dy = (e.clientY - (r.top + r.height / 2)) * 0.32;
+        btn.style.transition = 'box-shadow .3s ease, background .3s ease';
+        btn.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+      });
+      wrap.addEventListener('mouseleave', function(){
+        btn.style.transition = 'transform .45s cubic-bezier(.2,.9,.3,1.5), box-shadow .3s ease, background .3s ease';
+        btn.style.transform = '';
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
